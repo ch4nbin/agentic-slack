@@ -1,0 +1,7 @@
+{
+  "default_cwd": ".",
+  "channels": {
+    "brainstorm": ".",
+    "bot-pit": "."
+  }
+}
