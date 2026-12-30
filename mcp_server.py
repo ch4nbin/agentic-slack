@@ -13,14 +13,14 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from slack_sdk import WebClient
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
 client = WebClient(token=os.environ["SLACK_BOT_TOKEN"])
-mcp = FastMCP("agentic-slack")
+mcp = MCPServer("agentic-slack")
 
 _user_cache: dict[str, str] = {}
 _channel_cache: dict[str, str] = {}
