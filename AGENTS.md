@@ -20,11 +20,12 @@ If a human pointed you at this repo to set up their Slack agent, follow the runb
 3. **Write tokens safely:**
    - Have the human paste `SLACK_BOT_TOKEN` and `SLACK_APP_TOKEN` into `.env` (never ask them to paste tokens in plain chat if a secret prompt or direct file edit is available, and never commit `.env`).
 
-4. **Start the Socket Mode bridge:**
+4. **Start the Socket Mode bridge as a persistent background service:**
    ```bash
-   uv run bridge.py
+   ./install-service.sh
    ```
-   Verify the log prints `⚡️ Bolt app is running!` and `Starting to receive messages from a new connection`.
+   This installs a macOS `launchd` LaunchAgent or Linux `systemd --user` service so the bot stays online across reboots and terminal restarts (zero LLM usage while idle — only invokes the agent CLI when `@mentioned`).
+   Verify `bridge.log` prints `⚡️ Bolt app is running!` and `Starting to receive messages from a new connection`.
 
 5. **Test in Slack:**
    Tell the human to run `/invite @<bot-name>` in `#brainstorm` and tag `@<bot-name> yo`.
